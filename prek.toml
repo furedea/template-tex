@@ -1,0 +1,10 @@
+default_install_hook_types = ["pre-commit", "commit-msg"]
+
+[[repos]]
+repo = "local"
+hooks = [
+  # The commit gate checks every file without the evaluation cache, so a stale cache entry or an
+  # unwritable cache directory cannot change the result.
+  { id = "treefmt", name = "treefmt", entry = "treefmt --fail-on-change --no-cache", language = "system", pass_filenames = false, always_run = true, stages = ["pre-commit"] },
+  { id = "commitlint", name = "commitlint", entry = "commitlint --edit", language = "system", stages = ["commit-msg"] },
+]
