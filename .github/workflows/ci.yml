@@ -18,29 +18,29 @@ defaults:
 
 jobs:
   gha-audit:
-    uses: furedea/reusable-workflows/.github/workflows/gha-audit.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+    uses: furedea/reusable-workflows/.github/workflows/gha-audit.yml@7a0640c2f6ebee3b189bb4c5c4ec6a6b8aaa567a # v3.1.0
     permissions:
       actions: read
       contents: read
 
   dependency-review:
-    uses: furedea/reusable-workflows/.github/workflows/dependency-review.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+    uses: furedea/reusable-workflows/.github/workflows/dependency-review.yml@7a0640c2f6ebee3b189bb4c5c4ec6a6b8aaa567a # v3.1.0
     permissions:
       contents: read
 
   nix-check:
-    uses: furedea/reusable-workflows/.github/workflows/nix-check.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+    uses: furedea/reusable-workflows/.github/workflows/nix-check.yml@7a0640c2f6ebee3b189bb4c5c4ec6a6b8aaa567a # v3.1.0
     permissions:
       contents: read
 
   ast-grep:
-    uses: furedea/reusable-workflows/.github/workflows/ast-grep.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+    uses: furedea/reusable-workflows/.github/workflows/ast-grep.yml@7a0640c2f6ebee3b189bb4c5c4ec6a6b8aaa567a # v3.1.0
     permissions:
       contents: read
       pull-requests: read
 
   claude-review:
-    uses: furedea/reusable-workflows/.github/workflows/claude-review.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+    uses: furedea/reusable-workflows/.github/workflows/claude-review.yml@7a0640c2f6ebee3b189bb4c5c4ec6a6b8aaa567a # v3.1.0
     permissions:
       contents: read
       pull-requests: write
@@ -48,7 +48,7 @@ jobs:
       claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
   codex-review:
-    uses: furedea/reusable-workflows/.github/workflows/codex-review.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+    uses: furedea/reusable-workflows/.github/workflows/codex-review.yml@7a0640c2f6ebee3b189bb4c5c4ec6a6b8aaa567a # v3.1.0
     permissions: {}
     secrets:
       codex_review_token: ${{ secrets.CODEX_REVIEW_TOKEN }}
