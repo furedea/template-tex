@@ -40,7 +40,7 @@ jobs:
       pull-requests: read
 
   claude-review:
-    uses: furedea/reusable-workflows/.github/workflows/claude-review.yml@7a0640c2f6ebee3b189bb4c5c4ec6a6b8aaa567a # v3.1.0
+    uses: furedea/reusable-workflows/.github/workflows/claude-review.yml@1e94528e2b9e736093c9abcc3cafa8c74f669321 # v3.3.0
     permissions:
       contents: read
       pull-requests: write
