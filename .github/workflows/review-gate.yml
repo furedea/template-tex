@@ -1,0 +1,19 @@
+name: Review gate
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled, ready_for_review, converted_to_draft]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  review-gate:
+    uses: furedea/reusable-workflows/.github/workflows/review-gate.yml@043f55b2ddf4e0a526579032ed283d2ffa8625c2 # v4.1.1
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: read
+    with:
+      approver: ${{ vars.REVIEW_APPROVER }}
