@@ -1,0 +1,22 @@
+name: Auto-merge
+
+on:
+  # Isolated trigger: the pinned reusable workflow never checks out PR code or consumes PR artifacts.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [CI, Review gate]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'pull_request' ||
+       github.event.workflow_run.event == 'pull_request_review')
+    uses: furedea/reusable-workflows/.github/workflows/auto-merge.yml@043f55b2ddf4e0a526579032ed283d2ffa8625c2 # v4.1.1
+    permissions: {}
+    with:
+      app-client-id: ${{ vars.AUTO_MERGE_APP_CLIENT_ID }}
+    secrets:
+      app_private_key: ${{ secrets.AUTO_MERGE_APP_PRIVATE_KEY }}
