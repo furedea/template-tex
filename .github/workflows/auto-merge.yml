@@ -14,7 +14,7 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       (github.event.workflow_run.event == 'pull_request' ||
        github.event.workflow_run.event == 'pull_request_review')
-    uses: furedea/reusable-workflows/.github/workflows/auto-merge.yml@043f55b2ddf4e0a526579032ed283d2ffa8625c2 # v4.1.1
+    uses: furedea/reusable-workflows/.github/workflows/auto-merge.yml@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
     permissions: {}
     with:
       app-client-id: ${{ vars.AUTO_MERGE_APP_CLIENT_ID }}

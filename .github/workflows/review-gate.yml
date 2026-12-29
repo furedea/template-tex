@@ -10,10 +10,11 @@ permissions: {}
 
 jobs:
   review-gate:
-    uses: furedea/reusable-workflows/.github/workflows/review-gate.yml@043f55b2ddf4e0a526579032ed283d2ffa8625c2 # v4.1.1
+    uses: furedea/reusable-workflows/.github/workflows/review-gate.yml@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
     permissions:
       actions: write
       contents: read
       pull-requests: read
+      statuses: write
     with:
       approver: ${{ vars.REVIEW_APPROVER }}
